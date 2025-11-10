@@ -1,0 +1,44 @@
+/* Simple modern style inspired by screenshots */
+:root{
+  --bg1:#f4fbff;
+  --card:#fff;
+  --muted:#6b7280;
+  --accent:#1e90ff;
+  --success:#e6ffef;
+  --warn:#fff4e6;
+  --panel:#f3f7fb;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Helvetica,Arial;sans-serif;margin:0;background:linear-gradient(180deg,var(--bg1),#f1f7fb);color:#182026}
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+.card{width:760px;max-width:95%;background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 8px 30px rgba(16,24,40,0.06)}
+.icon{font-size:40px;background:#eaf6ff;width:72px;height:72px;border-radius:999px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+h1{font-size:28px;margin:4px 0 8px;text-align:center}
+.muted{text-align:center;color:var(--muted);margin-bottom:12px}
+.features{list-style:none;padding:0;margin:10px 0 18px;color:#334155}
+.features li{background:var(--panel);padding:12px;border-radius:10px;margin-bottom:8px}
+.actions{text-align:center;margin-top:8px}
+button{background:var(--accent);color:white;border:none;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer}
+button.btn-outline{background:white;color:var(--accent);border:1px solid #e6eefb}
+button.btn-small{padding:6px 10px;border-radius:8px;background:#f3f7fb}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.panel{background:var(--panel);padding:14px;border-radius:10px;margin:10px 0}
+.panel.success{background: #f0fff5;border:1px solid #dcfce7}
+.panel.warn{background: #fff7ed;border:1px solid #ffedd5}
+.panel.light{background:#f8fbff;border-radius:10px}
+.checkbox{display:block;margin-top:12px;text-align:left}
+.question-card{max-width:420px;margin:0 auto;padding:40px;text-align:center}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:8px}
+.letter{font-size:96px;font-weight:700;color:#1f2937;margin:18px 0}
+.qprompt{color:var(--muted);margin-bottom:12px}
+.options{display:flex;justify-content:center;gap:14px}
+.options button{padding:16px 20px;border-radius:12px;background:#f3f7fb;color:#111;border:1px solid transparent}
+.panel.big{font-size:22px;text-align:center;padding:20px}
+.dashboard .settings-panel label{display:block;margin-bottom:12px}
+input[type=range]{width:100%;margin-top:8px}
+.switch{display:flex;align-items:center;gap:12px}
+.btn-danger{background:#ef4444;color:white;padding:8px 12px;border-radius:8px}
+.tips ul{list-style:none;padding:0;margin:0}
+.small{font-size:14px}
+.icon, .card{transition:transform .12s ease}

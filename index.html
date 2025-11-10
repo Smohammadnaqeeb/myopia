@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartSight — Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+  <div id="app" class="container"></div>
+  <video id="bg-video" style="display:none;" autoplay muted></video>
+  <template id="tpl-onboard">
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h1>Welcome to SmartSight</h1>
+      <p class="muted">Personalized visual comfort for your digital life</p>
+      <ul class="features">
+        <li>Quick vision screening</li>
+        <li>Personalized display settings</li>
+        <li>Smart break reminders</li>
+        <li>Privacy-first approach</li>
+      </ul>
+      <div class="actions">
+        <button id="btn-next">Next</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-privacy">
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h1>Your Privacy Matters</h1>
+      <p class="muted">How we handle your data</p>
+      <div class="panel success">
+        <ul>
+          <li>All data stored locally on your device</li>
+          <li>No cloud uploads or external sharing</li>
+          <li>You can delete your data anytime</li>
+          <li>Camera used only during vision test</li>
+        </ul>
+      </div>
+      <div class="row">
+        <button class="btn-outline" data-action="back">Back</button>
+        <button id="btn-privacy-next">Next</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-disclaimer">
+    <div class="card">
+      <div class="icon">⚠️</div>
+      <h1>Important Medical Disclaimer</h1>
+      <div class="panel warn">
+        <ul>
+          <li>SmartSight is NOT a medical device</li>
+          <li>Cannot diagnose or treat medical conditions</li>
+          <li>Not a substitute for professional eye care</li>
+          <li>Results are approximate and for personalization only</li>
+        </ul>
+      </div>
+      <label class="checkbox"><input id="agree" type="checkbox"/> I understand that SmartSight is not a medical device</label>
+      <div class="row">
+        <button class="btn-outline" data-action="back">Back</button>
+        <button id="btn-disclaimer-next" disabled>Next</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-test-intro">
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h1>Vision Screening Test</h1>
+      <div class="panel light">
+        <ul>
+          <li>Hold your device at arm's length (about 40cm)</li>
+          <li>Ensure good lighting</li>
+          <li>If you wear glasses, keep them on</li>
+          <li>The test takes ~2 minutes</li>
+        </ul>
+      </div>
+      <div class="row">
+        <button class="btn-outline" data-action="back">Back</button>
+        <button id="btn-start-test">Start Vision Test</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-question">
+    <div class="card question-card">
+      <div class="meta"><span id="qnum"></span><span id="level"></span></div>
+      <div class="letter" id="letter">E</div>
+      <div class="qprompt">Which letter did you see?</div>
+      <div class="options" id="options"></div>
+    </div>
+  </template>
+
+  <template id="tpl-results">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h1>Your Results</h1>
+      <div class="panel big" id="result-score">Visual Acuity 6/18</div>
+      <div class="panel" id="doctor-warning" style="display: none;">
+        <h3>⚠️ Important Notice</h3>
+        <p>Your test results suggest potential vision issues. Please consult an eye doctor for a professional evaluation.</p>
+      </div>
+      <div class="panel">
+        <h3>Recommended Settings</h3>
+        <ul id="recs">
+        </ul>
+      </div>
+      <div class="row">
+        <button class="btn-outline" data-action="back">Back</button>
+        <button id="btn-apply">Apply Recommended Settings</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-dashboard">
+    <div class="card dashboard">
+      <h1>SmartSight Dashboard</h1>
+      <div class="panel small">
+        <strong>Visual Acuity:</strong> <span id="dash-acuity"></span>
+        <button id="btn-retest" class="btn-small">Retest</button>
+      </div>
+
+      <div class="panel small">
+        <strong>Screen Time:</strong> <span id="dash-screen-time">0h 0m</span><br>
+        <strong>Eye Risk:</strong> <span id="dash-eye-risk">Low</span>
+      </div>
+
+      <div class="panel settings-panel">
+        <h3>Reading Mode Settings</h3>
+        <label>Font Size <span id="lbl-font">Large</span>
+          <input id="rng-font" type="range" min="12" max="22" value="18"/>
+        </label>
+        <label>Line Spacing <span id="lbl-spacing">Comfortable</span>
+          <input id="rng-spacing" type="range" min="1" max="2" step="0.1" value="1.5"/>
+        </label>
+        <label>Blue Light Filter <span id="lbl-blue">40%</span>
+          <input id="rng-blue" type="range" min="0" max="100" value="40"/>
+        </label>
+        <label class="switch">Break Reminders
+          <input id="chk-breaks" type="checkbox"/>
+        </label>
+      </div>
+
+      <div class="panel tips">
+        <h3>Tips for Eye Health</h3>
+        <ul>
+          <li>20-20-20 Rule: every 20 minutes look 20 feet for 20 seconds</li>
+          <li>Spend time outdoors</li>
+          <li>Use proper lighting, avoid glare</li>
+          <li>Regular eye exams</li>
+        </ul>
+      </div>
+
+      <div class="row">
+        <button id="btn-blink-test" class="btn-outline">Eye Blink Test</button>
+        <button id="btn-settings" class="btn-outline">Settings</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-settings-page">
+    <div class="card">
+      <h1>Settings</h1>
+      <div class="panel">
+        <p>SmartSight v1.0.0 — data stored locally</p>
+        <button id="btn-delete-data" class="btn-danger">Delete All Data</button>
+      </div>
+      <div class="row">
+        <button data-action="back" class="btn-outline">Back</button>
+        <button id="btn-back-dashboard">Dashboard</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-blink-test">
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h1>Eye Blink Test</h1>
+      <p class="muted">Monitor your blink rate to detect eye strain</p>
+      <div class="panel">
+        <video id="video" width="320" height="240" autoplay muted></video>
+        <p>Blink Count: <span id="blink-count">0</span></p>
+        <p>Blink Rate: <span id="blink-rate">0</span> blinks/min</p>
+      </div>
+      <div class="actions">
+        <button id="btn-start-blink-test">Start Test</button>
+        <button id="btn-stop-blink-test" disabled>Stop Test</button>
+      </div>
+      <div class="row">
+        <button data-action="back" class="btn-outline">Back</button>
+      </div>
+    </div>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>
